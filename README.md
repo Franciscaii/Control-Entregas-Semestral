@@ -14,7 +14,7 @@
 
 ## Video
 
-[Ver la demostración en YouTube](https://youtu.be/MB9kS352Kxg)
+[▶️Ver la demostración en YouTube](https://youtu.be/MB9kS352Kxg)
 
 [![Miniatura del video Control de Entregas y Gestión Semestral](https://i.ytimg.com/vi/MB9kS352Kxg/maxresdefault.jpg)](https://youtu.be/MB9kS352Kxg)
 
