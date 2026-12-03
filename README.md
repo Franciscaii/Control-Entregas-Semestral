@@ -96,7 +96,7 @@ La configuración de esta implementación se define con **constantes de Apps Scr
 
 | Archivo | Contenido |
 | --- | --- |
-| `Codigo_Control_Entregas_Semestral_FINAL.txt` | Código fuente para copiar a Google Apps Script. |
+| `Codigo_Control_Entregas_Semestral_.txt` | Código fuente para copiar a Google Apps Script. |
 | `README.md` | Configuración, arquitectura y guía de uso. |
 
 ## Consideraciones importantes
