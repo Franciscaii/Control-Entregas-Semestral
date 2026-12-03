@@ -88,10 +88,8 @@ El proyecto se configura mediante constantes del script. Las propiedades de Apps
 | Acordar las tareas | Revisa la rúbrica, las instrucciones y el caso. Divide el trabajo según el equipo, registra las tareas y aplica el flujo adecuado desde **🔀 Flujos**. Deja en **rojo** las tareas pendientes. |
 | Ajustar el rango | Si agregas o eliminas filas, actualiza **Rango** con la referencia completa de la tabla, por ejemplo `C10:H35`, sin espacios. |
 | Crear un informe estándar | Selecciona **Informe** y elige **📄 Menu Informes → Crear formato informe (celda seleccionada)**. El script crea el documento, completa los marcadores disponibles, inserta la tabla y deja el enlace en la celda inferior. |
-| Vincular una plantilla específica | Para evaluaciones como las de **Proyecto de Título**, prepara el Google Doc correspondiente. Completa manualmente los datos de portada, coloca `Fecha de entrega:[FECHA]` fuera del cuadro de texto y `[TABLA]` debajo del índice. Pega el enlace del documento debajo de **Informe**. |
 | Actualizar el avance | Cambia de **rojo** a **blanco** el fondo de cada tarea que termines, desde Sheets o desde la tabla del informe en Docs. |
 
-**Coordinación del equipo.** Los enlaces a la rúbrica, el caso, las instrucciones y el informe se comparten manualmente en el canal del grupo. Si una portada tiene tres espacios y el equipo es de cuatro personas, agrega manualmente a la cuarta.
 
 ### Interpretar el riesgo
 
@@ -100,8 +98,6 @@ El proyecto se configura mediante constantes del script. Las propiedades de Apps
 | **Alto** | Quedan de 1 a 2 días y el avance general es inferior al 80 %. |
 | **Medio** | Quedan de 3 a 7 días y el avance general es inferior al 50 %. |
 | **Bajo** | Quedan más de 7 días o se aplica el caso residual con una fecha válida. |
-| **Inactiva** | La evaluación ya está registrada como enviada. |
-| **En blanco** | La evaluación activa carece de una fecha válida. |
 
 ### Registrar la entrega
 
@@ -114,14 +110,6 @@ Primero entrega el trabajo en el aula virtual. En el panel, selecciona la celda 
 
 Una vez finalizado el registro, la evaluación queda **Inactiva**, se muestra en escala de grises y sale del seguimiento de tareas pendientes.
 
-<details>
-<summary>Proyecto de Título con una tabla para la formativa y la sumativa</summary>
-
-1. Completa el registro de la formativa con **Enviado** y su comprobante.
-2. Corta con `Ctrl+X` la celda que contiene el enlace del informe para revertir el estado de entrega y recuperar los colores y las casillas.
-3. Pega nuevamente el enlace y actualiza **Fecha Entrega** a la fecha de la sumativa en ese mismo momento.
-4. Al entregar la sumativa, registra el envío con su comprobante.
-
 </details>
 
 ### Configurar correos
@@ -131,21 +119,5 @@ Registra el nombre y correo del integrante en **Configuración de recordatorios*
 | Correo | Destinatario y horario |
 | --- | --- |
 | **Tareas pendientes** | Cada integrante que active el aviso puede indicar los días de anticipación, la hora y el minuto. |
-| **Recordatorio de envío del informe** | Si está habilitado, se dirige al encargado a las **08:00** del día de entrega. La hora es fija en esta configuración. |
-| **Confirmación de entrega** | Usa los correos registrados para notificar el envío según el flujo de entrega. |
-
-## Archivos del repositorio
-
-| Archivo | Contenido |
-| --- | --- |
-| [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx) | Plantilla del panel para importar a Google Sheets. |
-| [Formato_Informe.docx](./Formato_Informe.docx) | Plantilla de informe para convertir a Google Docs. |
-| [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt) | Código fuente para el editor de Apps Script. |
-| [README.md](./README.md) | Documentación de configuración y uso. |
-
-## Consideraciones importantes
-
-- **Acceso al panel.** Comparte Google Sheets con quienes administren el sistema. Los colaboradores adicionales pueden actualizar sus tareas desde los Docs de sus evaluaciones si tienen acceso de edición.
-- **Permisos de los informes.** El script configura las copias para que cualquiera con el enlace pueda editarlas, sujeto a las políticas de Drive. Revisa los permisos antes de trabajar con documentación del equipo.
-- **Disparadores y cuotas.** La sincronización y la revisión de recordatorios se programan con frecuencia de un minuto. Se ejecutan con la cuenta que los instala y están sujetas a las cuotas de Apps Script y Gmail.
-- **Mantenimiento del panel.** Conserva los nombres, las etiquetas y las posiciones que lee el código. Para reparar formatos y desplegables, ejecuta `repararFormatoTablas()` desde el editor de Apps Script.
+| **Recordatorio para el envío del informe** | Si está habilitado, se dirige al encargado a las **08:00** del día de entrega. La hora es fija en esta configuración. |
+| **Confirmación de entrega** | Usa los correos registrados para notificar el envío de entrega. |
