@@ -51,17 +51,9 @@ El script usa un marcador de posición en Docs para localizar la tabla y compara
 1. Descarga [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx), súbelo a Drive y guárdalo como **Google Sheets**. Usa esa copia como panel.
 2. Sube [Formato_Informe.docx](./Formato_Informe.docx) a Drive y guárdalo como **Google Docs**. Conserva `[TABLA]` donde se debe insertar el seguimiento. Mantén los marcadores de la portada, entre ellos `[NOMBREASIGNATURA]`, `[SECCION]`, `[NOMBREDOCENTE]`,`[FECHA]` y actualiza los nombres de los integrantes en "Nombre de los integrantes del grupo".
 3. Desde la hoja, abre **Extensiones → Apps Script** y pega el contenido de [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt). Reemplaza los valores de `SPREADSHEET_ID`, `PLANTILLA_INFORME_ID`, `CARPETA_DESTINO_ID` y `REMITENTE_CORREO_ENVIADO`. La tabla de parámetros indica qué valor corresponde a cada constante.
-4. Actualiza los nombres de los integrantes del equipo en las Hojas 4 y 5 de Google Sheets y en el script.
+4. Actualiza los nombres de los integrantes del equipo ,los nombres de las asignaturas en los encabezados y los campos de sección y Los nombres de docente de cada asignatura en las Hojas 4 y 5 de Google Sheets y en el script.
 5. Guarda y ejecuta `configurarDisparadores()` con la cuenta que enviará los correos. Autoriza los accesos a Sheets, Docs, Drive y Gmail que solicite Google.
-6. Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes** y **🔀 Flujos**. Usa **Verificar acceso a documentos** para comprobar los vínculos.
-
-### Personalizar la plantilla
-
-| Dónde | Qué debes cambiar |
-| --- | --- |
-| **Hoja 4 → Configuración de recordatorios** (`AH7:AN11`) | Reemplaza los nombres de ejemplo y añade el correo de cada integrante. |
-| **Hoja 4 → Bloques de asignaturas** | Cambia los nombres de las asignaturas en los encabezados y actualiza los campos de sección y docente de cada evaluación. Usa los mismos nombres de asignatura en la **Matriz Tipo de Evaluación**. Conserva las etiquetas y posiciones que usa el script. |
-| **Apps Script → Integrantes y flujos** | Sustituye los nombres de ejemplo en `FLUJOS_INTEGRANTES_3`, `FLUJOS_INTEGRANTES_4`, `COLOR_POR_INTEGRANTE` y `OPCIONES_ENCARGADO_GESTION`. Usa la misma escritura que en **Configuración de recordatorios**. |
+6. Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes** . Usa **Verificar acceso a documentos** para comprobar los vínculos.
 
 ### Parámetros de Apps Script
 
@@ -97,7 +89,7 @@ El proyecto se configura mediante constantes del script. Las propiedades de Apps
 | Paso | Acción |
 | --- | --- |
 | Repartir la coordinación | Distribuye las evaluaciones grupales en bloques de tamaño similar. Para 14 evaluaciones y tres responsables, una distribución posible es `5 / 5 / 4`. El equipo puede sortear a quién le corresponden los bloques de distinto tamaño. |
-| Acordar las tareas | Revisa la rúbrica, las instrucciones y el caso. Divide el trabajo según el equipo, registra las tareas y aplica el flujo adecuado desde **🔀 Flujos**. Deja en **rojo** las tareas pendientes. |
+| Acordar las tareas | Revisa la rúbrica, las instrucciones . Divide el trabajo según el equipo, registra las tareas y aplica el flujo adecuado. Deja en **rojo** las tareas pendientes. |
 | Ajustar el rango | Si agregas o eliminas filas, actualiza **Rango** con la referencia completa de la tabla, por ejemplo `C10:H35`, sin espacios. |
 | Crear un informe estándar | Selecciona **Informe** y elige **📄 Menu Informes → Crear formato informe (celda seleccionada)**. El script crea el documento, completa los marcadores disponibles, inserta la tabla y deja el enlace en la celda inferior. |
 | Actualizar el avance | Cambia de **rojo** a **blanco** el fondo de cada tarea que termines, desde Sheets o desde la tabla del informe en Docs. |
