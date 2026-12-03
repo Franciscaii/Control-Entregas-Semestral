@@ -20,11 +20,11 @@ Mira el sistema funcionando: [▶️Ver demostración en YouTube](https://youtu.
 ## Arquitectura y funcionamiento
 
 ```mermaid
-flowchart TD
-    Sheets["Google Sheets · Panel de evaluaciones"] <-->|"Tablas, fechas y estados"| Script["Google Apps Script"]
-    Script <-->|"Tabla vinculada"| Docs["Google Docs · Informe"]
-    Script -->|"Copias y comprobantes"| Drive["Google Drive"]
-    Script -->|"Recordatorios y confirmaciones"| Gmail["Gmail"]
+flowchart LR
+    Sheets["Google Sheets"] <-->|"Evaluaciones y avance"| Script["Apps Script"]
+    Script <-->|"Sincroniza la tabla"| Docs["Google Docs"]
+    Script -->|"Guarda copias y comprobantes"| Drive["Google Drive"]
+    Script -->|"Envía recordatorios y confirmaciones"| Gmail["Gmail"]
 ```
 
 | Componente | Servicio | Uso |
@@ -48,12 +48,14 @@ El script usa un marcador de posición en Docs para localizar la tabla y compara
 
 ## Instalación y configuración
 
-1. Descarga [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx), súbelo a Drive y guárdalo como **Google Sheets**. Usa esa copia como panel.
-2. Sube [Formato_Informe.docx](./Formato_Informe.docx) a Drive y guárdalo como **Google Docs**. Conserva `[TABLA]` donde se debe insertar el seguimiento. Mantén los marcadores de la portada, entre ellos `[NOMBREASIGNATURA]`, `[SECCION]`, `[NOMBREDOCENTE]`,`[FECHA]` y actualiza los nombres de los integrantes en "Nombre de los integrantes del grupo".
-3. Desde la hoja, abre **Extensiones → Apps Script** y pega el contenido de [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt). Reemplaza los valores de `SPREADSHEET_ID`, `PLANTILLA_INFORME_ID`, `CARPETA_DESTINO_ID` y `REMITENTE_CORREO_ENVIADO`. La tabla de parámetros indica qué valor corresponde a cada constante.
-4. Actualiza los nombres de los integrantes del equipo ,los nombres de las asignaturas en los encabezados y los campos de sección y Los nombres de docente de cada asignatura en las Hojas 4 y 5 de Google Sheets y en el script.
-5. Guarda y ejecuta `configurarDisparadores()` con la cuenta que enviará los correos. Autoriza los accesos a Sheets, Docs, Drive y Gmail que solicite Google.
-6. Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes** . Usa **Verificar acceso a documentos** para comprobar los vínculos.
+| Paso | Qué hacer |
+| --- | --- |
+| 1. Preparar el panel | Descarga [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx), súbelo a Drive y guárdalo como **Google Sheets**. Usa esa copia como panel. |
+| 2. Preparar el formato del informe | Sube [Formato_Informe.docx](./Formato_Informe.docx) a Drive y guárdalo como **Google Docs**. Conserva `[TABLA]` donde irá la tabla de seguimiento y mantén los marcadores de portada `[NOMBREASIGNATURA]`, `[SECCION]`, `[NOMBREDOCENTE]` y `[FECHA]`. Actualiza los nombres en **Nombre de los integrantes del grupo**. |
+| 3. Configurar Apps Script | En la hoja, abre **Extensiones → Apps Script** y pega el contenido de [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt). Completa `SPREADSHEET_ID`, `PLANTILLA_INFORME_ID`, `CARPETA_DESTINO_ID` y `REMITENTE_CORREO_ENVIADO` según la tabla **Parámetros de Apps Script**. |
+| 4. Personalizar el semestre | Actualiza los nombres de los integrantes en **Hoja 4**, **Hoja 5** y **Apps Script**. En Google Sheets, actualiza también los encabezados de asignatura y los campos de sección y docente donde correspondan. Consulta la tabla **Personalizar la plantilla**. |
+| 5. Activar las automatizaciones | Guarda el script y ejecuta `configurarDisparadores()` con la cuenta que enviará los correos. Autoriza los accesos a Sheets, Docs, Drive y Gmail que solicite Google. |
+| 6. Comprobar los vínculos | Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes**. Usa **Verificar acceso a documentos** para revisar los vínculos. |
 
 ### Parámetros de Apps Script
 
