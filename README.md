@@ -1,8 +1,11 @@
-# Control de Entregas y Gestión Semestral
+<h1 align="center">Control de Entregas y Gestión Semestral 📊</h1>
 
-Sistema para planificar evaluaciones académicas, repartir tareas y registrar entregas durante el semestre. Google Sheets centraliza el seguimiento y cada evaluación puede vincularse con su informe en Google Docs.
+<p align="center">
+  Planifica evaluaciones, distribuye tareas y registra entregas desde Google Sheets.<br>
+  Vincula cada evaluación con su informe en Google Docs y automatiza avisos por correo.
+</p>
 
-[Ver demostración en YouTube](https://youtu.be/MB9kS352Kxg)
+Mira el sistema funcionando: [▶️Ver demostración en YouTube](https://youtu.be/MB9kS352Kxg)
 
 ## Características principales
 
@@ -46,9 +49,9 @@ El script usa un marcador de posición en Docs para localizar la tabla y compara
 ## Instalación y configuración
 
 1. Descarga [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx), súbelo a Drive y guárdalo como **Google Sheets**. Usa esa copia como panel.
-2. Sube [Formato_Informe.docx](./Formato_Informe.docx) a Drive y guárdalo como **Google Docs**. Conserva `[TABLA]` donde se debe insertar el seguimiento. Mantén los marcadores de la portada, entre ellos `[NOMBREASIGNATURA]`, `[SECCION]`, `[NOMBREDOCENTE]` y `[FECHA]`.
+2. Sube [Formato_Informe.docx](./Formato_Informe.docx) a Drive y guárdalo como **Google Docs**. Conserva `[TABLA]` donde se debe insertar el seguimiento. Mantén los marcadores de la portada, entre ellos `[NOMBREASIGNATURA]`, `[SECCION]`, `[NOMBREDOCENTE]`,`[FECHA]` y actualiza los nombres de los integrantes en "Nombre de los integrantes del grupo".
 3. Desde la hoja, abre **Extensiones → Apps Script** y pega el contenido de [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt). Reemplaza los valores de `SPREADSHEET_ID`, `PLANTILLA_INFORME_ID`, `CARPETA_DESTINO_ID` y `REMITENTE_CORREO_ENVIADO`. La tabla de parámetros indica qué valor corresponde a cada constante.
-4. Personaliza la **Hoja 4** y los nombres del equipo en el script siguiendo la tabla **Personalizar la plantilla**.
+4. Actualiza los nombres de los integrantes del equipo en las Hojas 4 y 5 de Google Sheets y en el script.
 5. Guarda y ejecuta `configurarDisparadores()` con la cuenta que enviará los correos. Autoriza los accesos a Sheets, Docs, Drive y Gmail que solicite Google.
 6. Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes** y **🔀 Flujos**. Usa **Verificar acceso a documentos** para comprobar los vínculos.
 
