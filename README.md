@@ -48,14 +48,14 @@ El script usa un marcador de posición en Docs para localizar la tabla y compara
 
 ## Instalación y configuración
 
-| Paso | Qué hacer |
+| Etapa | Instrucciones |
 | --- | --- |
-| 1. Preparar el panel | Descarga [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx), súbelo a Drive y guárdalo como **Google Sheets**. Usa esa copia como panel. |
-| 2. Preparar el formato del informe | Sube [Formato_Informe.docx](./Formato_Informe.docx) a Drive y guárdalo como **Google Docs**. Conserva `[TABLA]` donde irá la tabla de seguimiento y mantén los marcadores de portada `[NOMBREASIGNATURA]`, `[SECCION]`, `[NOMBREDOCENTE]` y `[FECHA]`. Actualiza los nombres en 'Nombre de los integrantes del grupo:'. |
-| 3. Configurar Apps Script | En la hoja, abre **Extensiones → Apps Script** y pega el contenido de [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt). Completa `SPREADSHEET_ID`, `PLANTILLA_INFORME_ID`, `CARPETA_DESTINO_ID` y `REMITENTE_CORREO_ENVIADO` según la tabla **Parámetros de Apps Script**. |
-| 4. Personalizar el semestre | Actualiza los nombres de los integrantes en **Hoja 4**, **Hoja 5** y **Apps Script**. En Google Sheets, actualiza también los encabezados de asignatura y los campos de sección y docente donde correspondan. Consulta la tabla **Personalizar la plantilla**. |
-| 5. Activar las automatizaciones | Guarda el script y ejecuta `configurarDisparadores()` con la cuenta que enviará los correos. Autoriza los accesos a Sheets, Docs, Drive y Gmail que solicite Google. |
-| 6. Comprobar los vínculos | Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes**. Usa **Verificar acceso a documentos** para revisar los vínculos. |
+| **1. Descargar los archivos** | Descarga los tres archivos del repositorio.<br>• [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx)<br>• [Formato_Informe.docx](./Formato_Informe.docx)<br>• [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt) |
+| **2. Personalizar los archivos** | **Excel.** Actualiza en **Hoja 4** y **Hoja 5** los nombres de los integrantes y de las asignaturas donde aparezcan. Completa las secciones y los nombres de los docentes donde corresponda. En **Hoja 4 → Configuración de recordatorios**, registra los correos del equipo.<br><br>**Word.** Actualiza los nombres de los integrantes de la portada y conserva los marcadores originales, incluido `[TABLA]`.<br><br>**Script.** Actualiza los nombres de ejemplo en `FLUJOS_INTEGRANTES_3`, `FLUJOS_INTEGRANTES_4`, `COLOR_POR_INTEGRANTE` y `OPCIONES_ENCARGADO_GESTION`. Escríbelos igual que en la hoja. |
+| **3. Subir y convertir los archivos** | 1. Sube el Excel y el Word a Google Drive.<br>2. Guarda el Excel como **Google Sheets** y el Word como **Google Docs**.<br>3. Obtén los IDs de las versiones convertidas y el ID de la carpeta de Drive donde se guardarán los informes. |
+| **4. Configurar Apps Script** | 1. Abre el panel convertido y entra en **Extensiones → Apps Script**.<br>2. Pega el contenido del script personalizado.<br>3. Completa `SPREADSHEET_ID`, `PLANTILLA_INFORME_ID`, `CARPETA_DESTINO_ID` y `REMITENTE_CORREO_ENVIADO` con ayuda de la tabla [Parámetros de Apps Script](#parámetros-de-apps-script).<br>4. Guarda el script. |
+| **5. Activar las automatizaciones** | 1. Ejecuta `configurarDisparadores()` desde la cuenta que enviará los correos.<br>2. Autoriza los permisos solicitados por Google. |
+| **6. Habilitar el menú de informes** | 1. Recarga Google Sheets para que se ejecute `onOpen()` y aparezca **📄 Menu Informes**.<br>2. Si el menú no aparece, ejecuta `onOpen()` desde Apps Script y vuelve a cargar la hoja.<br>3. Usa **Verificar acceso a documentos** para comprobar los vínculos. |
 
 ### Parámetros de Apps Script
 
