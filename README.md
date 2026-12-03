@@ -5,6 +5,14 @@
   Vincula cada evaluación con su informe en Google Docs y automatiza avisos por correo.
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Datos-Google%20Sheets-0F9D58?style=flat&amp;logo=googlesheets&amp;logoColor=white" alt="Datos: Google Sheets">
+  <img src="https://img.shields.io/badge/Informes-Google%20Docs-4285F4?style=flat&amp;logo=googledocs&amp;logoColor=white" alt="Informes: Google Docs">
+  <img src="https://img.shields.io/badge/Automatizaci%C3%B3n-Google%20Apps%20Script-3367D6?style=flat&amp;logo=googleappsscript&amp;logoColor=white" alt="Automatización: Google Apps Script">
+  <img src="https://img.shields.io/badge/Archivos-Google%20Drive-188038?style=flat&amp;logo=googledrive&amp;logoColor=white" alt="Archivos: Google Drive">
+  <img src="https://img.shields.io/badge/Avisos-Gmail-C5221F?style=flat&amp;logo=gmail&amp;logoColor=white" alt="Avisos: Gmail">
+</p>
+
 Mira el sistema funcionando: [▶️Ver demostración en YouTube](https://youtu.be/MB9kS352Kxg)
 
 ## Características principales
