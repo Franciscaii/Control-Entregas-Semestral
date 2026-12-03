@@ -47,9 +47,18 @@ El script usa un marcador de posición en Docs para localizar la tabla y compara
 
 1. Descarga [Control_de_Entregas.xlsx](./Control_de_Entregas.xlsx), súbelo a Drive y guárdalo como **Google Sheets**. Usa esa copia como panel.
 2. Sube [Formato_Informe.docx](./Formato_Informe.docx) a Drive y guárdalo como **Google Docs**. Conserva `[TABLA]` donde se debe insertar el seguimiento. Mantén los marcadores de la portada, entre ellos `[NOMBREASIGNATURA]`, `[SECCION]`, `[NOMBREDOCENTE]` y `[FECHA]`.
-3. Desde la hoja, abre **Extensiones → Apps Script** y pega el contenido de [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt). Completa las constantes de la tabla siguiente.
-4. Guarda y ejecuta `configurarDisparadores()` con la cuenta que enviará los correos. Autoriza los accesos a Sheets, Docs, Drive y Gmail que solicite Google.
-5. Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes** y **🔀 Flujos**. Usa **Verificar acceso a documentos** para comprobar los vínculos.
+3. Desde la hoja, abre **Extensiones → Apps Script** y pega el contenido de [Codigo_Control_Entregas_Semestral.txt](./Codigo_Control_Entregas_Semestral.txt). Reemplaza los valores de `SPREADSHEET_ID`, `PLANTILLA_INFORME_ID`, `CARPETA_DESTINO_ID` y `REMITENTE_CORREO_ENVIADO`. La tabla de parámetros indica qué valor corresponde a cada constante.
+4. Personaliza la **Hoja 4** y los nombres del equipo en el script siguiendo la tabla **Personalizar la plantilla**.
+5. Guarda y ejecuta `configurarDisparadores()` con la cuenta que enviará los correos. Autoriza los accesos a Sheets, Docs, Drive y Gmail que solicite Google.
+6. Recarga la hoja para que `onOpen()` prepare los selectores y muestre **📄 Menu Informes** y **🔀 Flujos**. Usa **Verificar acceso a documentos** para comprobar los vínculos.
+
+### Personalizar la plantilla
+
+| Dónde | Qué debes cambiar |
+| --- | --- |
+| **Hoja 4 → Configuración de recordatorios** (`AH7:AN11`) | Reemplaza los nombres de ejemplo y añade el correo de cada integrante. |
+| **Hoja 4 → Bloques de asignaturas** | Cambia los nombres de las asignaturas en los encabezados y actualiza los campos de sección y docente de cada evaluación. Usa los mismos nombres de asignatura en la **Matriz Tipo de Evaluación**. Conserva las etiquetas y posiciones que usa el script. |
+| **Apps Script → Integrantes y flujos** | Sustituye los nombres de ejemplo en `FLUJOS_INTEGRANTES_3`, `FLUJOS_INTEGRANTES_4`, `COLOR_POR_INTEGRANTE` y `OPCIONES_ENCARGADO_GESTION`. Usa la misma escritura que en **Configuración de recordatorios**. |
 
 ### Parámetros de Apps Script
 
